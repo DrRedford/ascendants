@@ -2,15 +2,18 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Hero extends Model
 {
+    use HasFactory;
     protected $fillable = [
         'name',
-        'primary_type',
         'user_id',
+        'primary_element',
+        'xp',
         'level',
-        'role',
+        'status',
     ];
 }
