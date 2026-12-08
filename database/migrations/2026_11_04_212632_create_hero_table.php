@@ -1,6 +1,7 @@
 <?php
 
-use App\Models\Element;
+use App\Enums\Elements;
+use App\Enums\HeroStatus;
 use App\Models\User;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
@@ -17,14 +18,13 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->foreignIdFor(User::class, 'user_id')->nullable()->constrained()->cascadeOnDelete();
-            $table->foreignIdFor(Element::class, 'primary_element_id')->constrained()->cascadeOnDelete();
+            $table->string('primary_element')->default(Elements::AIR->value);
             $table->integer('xp')->default('0');
             $table->integer('level')->default('1');
-            $table->string('status')->default('idle');
+            $table->string('status')->default(HeroStatus::IDLE->value);
             $table->timestamps();
 
             $table->index('user_id');
-            $table->index('primary_element_id');
         });
     }
 

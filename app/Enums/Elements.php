@@ -1,8 +1,8 @@
 <?php
 
-namespace App;
+namespace App\Enums;
 
-enum Typings: string
+enum Elements: string
 {
     case AIR = 'air';
     case FIRE = 'fire';
