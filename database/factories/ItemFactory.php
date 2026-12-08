@@ -13,6 +13,7 @@ class ItemFactory extends Factory
     public function definition(): array
     {
         $name = fake()->unique()->name();
+
         return [
             'name' => $name,
             'slug' => Str::slug($name),
