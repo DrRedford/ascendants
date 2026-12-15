@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\ActivityKind;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 
 class Activity extends Model
 {
@@ -23,4 +24,11 @@ class Activity extends Model
     protected $casts = [
         'kind' => ActivityKind::class,
     ];
+
+    //TODO: make a test for this to confirm its working :)
+    public function lootTable(): HasManyThrough
+    {
+        return $this->hasManyThrough(Item::class, 'lootable_items', 'activity_id', 'item_id', 'id', 'id')
+            ->withPivot('loot_weight', 'minimum_quantity', 'maximum_quantity');
+    }
 }
