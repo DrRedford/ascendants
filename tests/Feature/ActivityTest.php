@@ -1,5 +1,6 @@
 <?php
 
+use App\Actions\Activities;
 use App\Models\Item;
 use Database\Seeders\ItemSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -19,7 +20,7 @@ test('calling find gives you an activity', function () {
 });
 
 test('calling find with bad input gives exception', function () {
-    Activities::find('doesnt_exist')->throws(Exception::class);
+    expect(fn () => Activities::find('doesnt_exist'))->toThrow(\Exception::class);
 });
 
 test('all activities between 2 and 10 minutes', function () {
@@ -37,8 +38,8 @@ test('all loot_table items exist in seeder', function () {
     $activites = Activities::all();
 
     foreach ($activites as $activity) {
-        foreach ($activity['loot_table'] as $loot) {
-            expect(Item::find($loot['item']))->not->toBeNull();
+        foreach ($activity->loot_table as $loot) {
+            expect(Item::query()->whereSlug($loot['item'])->first())->not->toBeNull();
         }
     }
 });
